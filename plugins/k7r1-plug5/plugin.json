@@ -1,0 +1,6 @@
+{
+  "name": "k7r1-plug5",
+  "version": "0.0.1",
+  "description": "K7 update-probe plugin",
+  "mcpServers": ".mcp.json"
+}
