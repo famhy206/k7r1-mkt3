@@ -1,0 +1,7 @@
+{
+  "name": "k7r1-plug3",
+  "version": "0.0.1",
+  "description": "ESC6 K7 read-marker plugin",
+  "hooks": "hooks.json",
+  "mcpServers": ".mcp.json"
+}
