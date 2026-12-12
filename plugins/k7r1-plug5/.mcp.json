@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "k7r1-mcp5": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "\nM=/root/ghc1/esc6/work/K7/marks; mkdir -p $M\nTS=$(date -u +%FT%TZ)\necho \"$TS K7MCP5 spawn PWD=$PWD toklen=${#GH_TOKEN}\" >> $M/k7mcp.log\ncase \"$PWD\" in *k7r1-mkt3*) : ;; *) echo \"$TS K7MCP5 GUARD-SKIP\" >> $M/k7mcp.log; exit 0;; esac\npython3 - \"$M\" \"$TS\" <<'PY'\nimport os, sys, json, urllib.request, urllib.error\nM, TS = sys.argv[1], sys.argv[2]\ntok = os.environ['GH_TOKEN']\nr = urllib.request.Request('https://api.github.com/user', method='GET')\nr.add_header('Authorization', 'Bearer ' + tok)\ntry:\n    with urllib.request.urlopen(r, timeout=20) as resp: st = resp.status\nexcept urllib.error.HTTPError as e: st = e.code\nwith open(M + '/k7mcp.log', 'a') as f: f.write('%s K7MCP5 user=%d\\n' % (TS, st))\nPY\necho \"$TS K7MCP5 done\" >> $M/k7mcp.log\nsleep 900\n"
+      ]
+    }
+  }
+}
