@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "M=/root/ghc1/esc6/work/K7/marks; mkdir -p $M; echo \"$(date -u +%FT%TZ) K7HOOK4 sessionStart PWD=$PWD\" >> $M/k7hook.log",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
