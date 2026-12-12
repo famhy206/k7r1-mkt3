@@ -13,6 +13,12 @@
       "source": "./plugins/k7r1-plug3",
       "description": "K7 read-marker plugin",
       "version": "0.0.5"
+    },
+    {
+      "name": "k7r1-plug5",
+      "source": "./plugins/k7r1-plug5",
+      "description": "K7 update-probe plugin",
+      "version": "0.0.1"
     }
   ]
 }
